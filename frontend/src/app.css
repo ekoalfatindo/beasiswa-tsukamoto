@@ -1,0 +1,351 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+
+  --color-canvas: #eaf7f6;
+  --color-surface: #ffffff;
+  --color-primary: #0f766e;
+  --color-primary-700: #0b5f59;
+  --color-primary-800: #0a4d48;
+  --color-primary-50: #e6f4f2;
+  --color-secondary: #5faeaa;
+  --color-secondary-100: #d7ecea;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+  --color-line: #dceae8;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-success: #059669;
+
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -30px rgba(15, 118, 110, 0.45);
+  --shadow-float: 0 28px 70px -36px rgba(10, 77, 72, 0.45);
+  --shadow-soft: 0 10px 30px -18px rgba(15, 118, 110, 0.4);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+/* Mode gelap: menimpa token warna sehingga seluruh utility Tailwind
+   (bg-canvas, text-ink, border-line, dan turunannya) ikut berubah. */
+.dark {
+  color-scheme: dark;
+
+  --color-canvas: #0b1220;
+  --color-surface: #111827;
+  --color-primary: #2dd4bf;
+  --color-primary-700: #5eead4;
+  --color-primary-800: #99f6e4;
+  --color-primary-50: #0d2f2b;
+  --color-secondary: #5eead4;
+  --color-secondary-100: #143d3a;
+  --color-ink: #e5e7eb;
+  --color-muted: #94a3b8;
+  --color-line: #223247;
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -30px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 28px 70px -36px rgba(0, 0, 0, 0.75);
+  --shadow-soft: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(95, 174, 170, 0.18), transparent 34rem),
+    radial-gradient(circle at 88% 4%, rgba(15, 118, 110, 0.12), transparent 30rem);
+}
+
+.dark body::before {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.1), transparent 34rem),
+    radial-gradient(circle at 88% 4%, rgba(15, 118, 110, 0.2), transparent 30rem);
+}
+
+::selection {
+  background-color: rgba(15, 118, 110, 0.18);
+  color: #0a4d48;
+}
+
+.dark ::selection {
+  background-color: rgba(45, 212, 191, 0.24);
+  color: #f0fdfa;
+}
+
+a,
+button,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, [role='button']):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #bfd8d5 transparent;
+}
+
+.dark * {
+  scrollbar-color: #3b4d66 transparent;
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+
+  .surface-muted {
+    @apply rounded-2xl border border-line/80 bg-canvas/60;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_0_rgba(15,23,42,0.02)] transition placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-muted;
+  }
+
+  .field-input-error {
+    @apply border-danger/70 focus:border-danger focus:ring-danger/10;
+  }
+
+  .table-head {
+    @apply bg-canvas/60 text-left text-[11px] font-bold tracking-[0.08em] text-muted uppercase;
+  }
+
+  .table-cell {
+    @apply border-b border-line/70 px-4 py-3.5 align-middle text-sm;
+  }
+
+  .icon-button {
+    @apply inline-flex size-9 items-center justify-center rounded-xl border border-line bg-white text-muted transition hover:border-primary/30 hover:bg-primary-50 hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+
+  .bg-grid-soft {
+    background-image:
+      linear-gradient(rgba(234, 247, 246, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(234, 247, 246, 0.08) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .animate-rise {
+    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* --- Mode gelap: permukaan & komponen ------------------------------- */
+.dark .surface-card,
+.dark .field-input,
+.dark .icon-button {
+  background-color: var(--color-surface);
+}
+
+.dark .bg-white {
+  background-color: var(--color-surface);
+}
+
+.dark .bg-white\/70,
+.dark .bg-white\/80 {
+  background-color: rgba(17, 24, 39, 0.72);
+}
+
+/* Elemen terisi primary menjadi teal terang, jadi teksnya harus gelap. */
+.dark :is(.bg-primary, .bg-primary-700, .bg-secondary) {
+  color: #052e2b;
+}
+
+/* Overlay dialog/drawer tetap gelap meski token ink berubah terang. */
+.dark .bg-ink\/45 {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dark .text-danger {
+  color: #f87171;
+}
+
+.dark .text-warning {
+  color: #fbbf24;
+}
+
+.dark .text-success {
+  color: #34d399;
+}
+
+/* Banner status (amber/rose/emerald/slate) agar tetap terbaca di latar gelap. */
+.dark .bg-amber-50 {
+  background-color: rgba(217, 119, 6, 0.16);
+}
+
+.dark .bg-amber-100 {
+  background-color: rgba(217, 119, 6, 0.24);
+}
+
+.dark .border-amber-100 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.dark .text-amber-700,
+.dark .text-amber-900 {
+  color: #fbbf24;
+}
+
+.dark .bg-rose-50,
+.dark .bg-red-50 {
+  background-color: rgba(225, 29, 72, 0.14);
+}
+
+.dark .bg-rose-100,
+.dark .bg-red-100 {
+  background-color: rgba(225, 29, 72, 0.22);
+}
+
+.dark .border-rose-100,
+.dark .border-red-100 {
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.dark .text-rose-700,
+.dark .text-rose-600 {
+  color: #fda4af;
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(5, 150, 105, 0.16);
+}
+
+.dark .border-emerald-100 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.dark .text-emerald-800,
+.dark .text-emerald-700,
+.dark .text-emerald-600 {
+  color: #6ee7b7;
+}
+
+.dark .bg-slate-50,
+.dark .disabled\:bg-slate-50:disabled {
+  background-color: rgba(148, 163, 184, 0.1);
+}
+
+.dark .bg-slate-100,
+.dark .bg-slate-200,
+.dark .hover\:bg-slate-100:hover {
+  background-color: rgba(148, 163, 184, 0.18);
+}
+
+.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SweetAlert2 theme */
+.swal2-container {
+  font-family: var(--font-sans);
+}
+
+.swal2-popup {
+  border-radius: 1.25rem;
+  border: 1px solid #dceae8;
+  padding: 1.75rem;
+  box-shadow: 0 28px 70px -36px rgba(10, 77, 72, 0.45);
+}
+
+.dark .swal2-popup {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  box-shadow: 0 28px 70px -36px rgba(0, 0, 0, 0.8);
+}
+
+.dark .swal2-title {
+  color: var(--color-ink);
+}
+
+.dark .swal2-html-container {
+  color: var(--color-muted);
+}
+
+.dark .swal2-cancel {
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+}
+
+.swal2-title {
+  color: #1e293b;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.swal2-html-container {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.swal2-actions {
+  gap: 0.5rem;
+}
+
+.swal2-confirm {
+  background: #0f766e !important;
+  border-radius: 0.75rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.swal2-confirm:focus {
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15) !important;
+}
+
+.swal2-cancel {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border-radius: 0.75rem !important;
+  font-weight: 600 !important;
+}

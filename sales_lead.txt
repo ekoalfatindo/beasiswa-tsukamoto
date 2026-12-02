@@ -1,0 +1,32 @@
+🎓 **SELEKSI BEASISWA LEBIH TERSTRUKTUR, TRANSPARAN, DAN TERUKUR.**
+
+Mengelola seleksi beasiswa bukan sekadar menentukan penerima berdasarkan nilai tertinggi. Setiap program memiliki kriteria dan kebijakan penilaian yang berbeda.
+
+Untuk membantu proses tersebut, saya mengembangkan **Sistem Pendukung Keputusan (SPK) Seleksi Beasiswa menggunakan metode Fuzzy Tsukamoto**.
+
+Sistem ini membantu perguruan tinggi, yayasan, dan lembaga pendidikan mengelola proses seleksi beasiswa secara lebih efektif dan sistematis.
+
+**Fitur Unggulan:**
+- **Multi Program Beasiswa** – Mengelola berbagai skema beasiswa dengan kriteria berbeda.
+- **Kriteria Fleksibel** – Mengatur kriteria dan bobot penilaian sesuai kebutuhan.
+- **Konfigurasi Fuzzy** – Mengelola variabel, fungsi keanggotaan, dan aturan seleksi.
+- **Simulasi Seleksi** – Menguji perubahan parameter dan aturan penilaian.
+- **Manajemen Pendaftar** – Mengelola pendaftaran serta verifikasi dokumen.
+- **Perhitungan Otomatis** – Mengolah penilaian menggunakan metode Fuzzy Tsukamoto.
+- **Ranking dan Kuota** – Menghasilkan rekomendasi peringkat calon penerima.
+- **Transparansi Penilaian** – Menelusuri proses perhitungan hingga hasil akhir.
+
+**Mengapa menggunakan sistem ini?**
+
+Proses seleksi menjadi lebih terorganisir, konsisten, dan mudah dievaluasi. Panitia juga dapat menelusuri dasar perhitungan untuk mendukung transparansi dan akuntabilitas.
+
+Sistem berfungsi sebagai alat bantu pengambilan keputusan, sedangkan keputusan akhir tetap berada pada pihak berwenang.
+
+🎯 **Cocok untuk:**
+Perguruan tinggi, bagian kemahasiswaan, yayasan pendidikan, dan lembaga pengelola beasiswa.
+
+📩 **Tertarik melihat demo sistem?**
+
+Hubungi saya untuk mendapatkan informasi lebih lanjut dan melihat bagaimana sistem ini dapat membantu proses seleksi beasiswa di institusi Anda.
+
+#SistemSeleksiBeasiswa #FuzzyTsukamoto #SPK #SistemPendukungKeputusan #DigitalisasiPendidikan #ManajemenBeasiswa

@@ -1,0 +1,53 @@
+# ===== Root repo: e-Beasiswa Tsukamoto =====
+
+# --- Sistem operasi ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.sublime-project
+*.sublime-workspace
+
+# --- File lingkungan & rahasia (jangan pernah di-commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Log & output sementara ---
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# --- Artefak test sementara (backend) ---
+junit.xml
+junit*.xml
+test-result.txt
+test-results/
+seed*.txt
+verify-seed.txt
+check-seed*.txt
+probe.txt
+noop.txt
+boost-install.err
+
+# --- Build & dependensi (juga di-ignore per-subfolder) ---
+node_modules/
+dist/
+dist-ssr/
+vendor/
+
+# --- Cache umum ---
+.cache/
+*.tsbuildinfo

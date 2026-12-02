@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi — Sistem Pendukung Keputusan Beasiswa (Fuzzy Tsukamoto)</title>
+<style>
+  :root {
+    --teal: #0F766E;
+    --teal-dark: #115E59;
+    --teal-light: #CCFBF1;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --bg: #F8FAFC;
+    --code-bg: #0F172A;
+    --code-fg: #E2E8F0;
+    --warn-bg: #FEF3C7;
+    --warn-border: #F59E0B;
+    --ok-bg: #DCFCE7;
+    --ok-border: #22C55E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ---------- Sidebar ---------- */
+  nav {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--teal-dark);
+    color: #fff;
+    padding: 28px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  nav .brand {
+    padding: 0 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    margin-bottom: 16px;
+  }
+  nav .brand h1 { font-size: 15px; font-weight: 700; }
+  nav .brand p { font-size: 12px; opacity: .75; margin-top: 2px; }
+  nav a {
+    display: block;
+    padding: 9px 24px;
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+  }
+  nav a:hover, nav a.active {
+    background: rgba(255,255,255,.08);
+    border-left-color: #5EEAD4;
+    color: #fff;
+  }
+  nav .sub { padding-left: 38px; font-size: 13px; opacity: .8; }
+
+  /* ---------- Content ---------- */
+  main { flex: 1; padding: 40px 48px 80px; max-width: 980px; }
+  header.hero {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+  }
+  header.hero h1 { font-size: 26px; margin-bottom: 6px; }
+  header.hero p { opacity: .9; font-size: 15px; }
+  .badges { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  section { margin-bottom: 48px; scroll-margin-top: 20px; }
+  h2 {
+    font-size: 21px;
+    color: var(--teal-dark);
+    border-left: 5px solid var(--teal);
+    padding-left: 12px;
+    margin-bottom: 18px;
+  }
+  h3 { font-size: 16px; color: var(--ink); margin: 24px 0 10px; }
+  p { margin-bottom: 12px; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: #E8F0F0;
+    color: var(--teal-dark);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-radius: 10px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 12px 0 18px;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .card h4 { font-size: 14px; color: var(--teal-dark); margin-bottom: 6px; }
+  .card p, .card li { font-size: 14px; color: #334155; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+  th {
+    background: var(--teal);
+    color: #fff;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  .note, .warning, .tip {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+  .note { background: #EFF6FF; border-color: #3B82F6; }
+  .warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  .tip { background: var(--ok-bg); border-color: var(--ok-border); }
+  .note strong, .warning strong, .tip strong { display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* credentials */
+  .cred {
+    display: grid;
+    grid-template-columns: 170px 1fr 1fr;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .cred > div { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .cred > div:nth-last-child(-n+3) { border-bottom: none; }
+  .cred .head { background: var(--teal-dark); color: #fff; font-weight: 700; font-size: 13px; }
+  .cred .role { font-weight: 700; color: var(--teal-dark); }
+  .cred code { display: inline-block; background: #F1F5F9; }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .flow .step {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border: 1px solid #99F6E4;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .flow .arrow { color: var(--muted); font-weight: 700; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 24px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    nav { width: 100%; height: auto; position: static; }
+    main { padding: 24px 20px 60px; }
+    .cred { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav>
+  <div class="brand">
+    <h1>e-Beasiswa Tsukamoto</h1>
+    <p>DSS Fuzzy Tsukamoto · Laravel 13 + Svelte 5</p>
+  </div>
+  <a href="#arsitektur">1. Arsitektur Program</a>
+  <a href="#modul">2. Modul &amp; Alur Kerja</a>
+  <a href="#database">3. Struktur Database</a>
+  <a href="#deploy-vps">4. Deploy ke VPS</a>
+  <a href="#deploy-shared">5. Deploy ke Shared Hosting</a>
+  <a href="#kredensial">6. Kredensial &amp; Panduan Testing</a>
+  <a href="#perintah">7. Perintah Berguna</a>
+  <a href="#troubleshoot">8. Troubleshooting</a>
+  <a href="#donasi">9. Dukungan &amp; Donasi</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Dokumentasi Sistem Pendukung Keputusan Beasiswa</h1>
+  <p>Seleksi beasiswa menggunakan metode <strong>Fuzzy Tsukamoto</strong> — inferensi fuzzy yang menghasilkan skor tegas (defuzzifikasi tertimbang) untuk peringkat dan alokasi kuota.</p>
+  <div class="badges">
+    <span class="badge">Laravel 13 · PHP 8.4</span>
+    <span class="badge">Svelte 5 · Tailwind CSS 4</span>
+    <span class="badge">MySQL 8</span>
+    <span class="badge">Sanctum + Spatie Permission</span>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<section id="arsitektur">
+<h2>1. Arsitektur Program</h2>
+
+<h3>1.1 Gambaran Umum</h3>
+<p>Aplikasi terdiri dari <strong>dua bagian</strong> yang berkomunikasi lewat REST API JSON:</p>
+
+<table>
+  <tr><th>Komponen</th><th>Teknologi</th><th>Peran</th></tr>
+  <tr><td><strong>Backend API</strong></td><td>Laravel 13, PHP 8.4</td><td>Autentikasi (Sanctum), otorisasi (Spatie Permission), seluruh business logic, fuzzy engine, database</td></tr>
+  <tr><td><strong>Frontend SPA</strong></td><td>Svelte 5 (runes), Tailwind CSS 4, Vite</td><td>Antarmuka admin &amp; portal mahasiswa; di-build menjadi file statis</td></tr>
+  <tr><td><strong>Database</strong></td><td>MySQL 8</td><td>Data mahasiswa, konfigurasi fuzzy, aplikasi, hasil asesmen, audit</td></tr>
+</table>
+
+<h3>1.2 Diagram Arsitektur</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                        Browser (User)                       │
+│   Admin / Operator / Verifikator / Komite / Mahasiswa       │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ HTTPS
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│              Frontend SPA (Svelte 5 — static files)         │
+│   /login · /mahasiswa · /skor · /beasiswa (admin DSS)       │
+│   /beasiswa-saya (portal mahasiswa) · /pengguna · /role     │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ fetch + Bearer token (Sanctum)
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│              Backend API — Laravel 13 (PHP 8.4)             │
+│                                                             │
+│  routes/api.php  ──►  Middleware: auth:sanctum, throttle,    │
+│                        permission:*                         │
+│       │                                                     │
+│       ▼                                                     │
+│  Controllers (tipis)  ──►  Services (business logic)        │
+│       │                        │                            │
+│       │            ┌───────────┴────────────┐               │
+│       │            ▼                        ▼               │
+│       │   ScholarshipDss/*           FuzzyEngine/*          │
+│       │   (domain: scheme,           (murni, tanpa DB:      │
+│       │    criteria, config,          membership fn,        │
+│       │    application, doc,          fuzzifikasi,          │
+│       │    simulation, assess,        rule eval,            │
+│       │    ranking, quota,            inferensi             │
+│       │    committee, audit)          Tsukamoto)            │
+│       │                                                     │
+│       ▼                                                     │
+│  Models (Eloquent)  ──►  MySQL Database                     │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
+<h3>1.3 Struktur Folder Proyek</h3>
+<pre><code>tsukamoto/
+├── backend/                  # Aplikasi Laravel (API)
+│   ├── app/
+│   │   ├── Http/Controllers/Api/V1/   # Semua endpoint API
+│   │   ├── Http/Resources/            # Format JSON response
+│   │   ├── Models/                    # 20+ model Eloquent
+│   │   ├── Services/
+│   │   │   ├── ScholarshipDss/        # Business logic DSS
+│   │   │   │   └── FuzzyEngine/       # Engine fuzzy murni
+│   │   │   └── TsukamotoService.php   # Skor lama (peringkat cepat)
+│   │   └── Enums/                     # Status scheme, aplikasi, dsb.
+│   ├── database/
+│   │   ├── migrations/                # 20+ migrasi
+│   │   └── seeders/                   # Role, user demo, data, skema DSS
+│   └── routes/api.php                 # Seluruh route di bawah /api/v1
+│
+├── frontend/                 # Aplikasi Svelte 5 (SPA)
+│   └── src/
+│       ├── lib/pages/                 # Halaman (termasuk pages/dss/)
+│       ├── lib/components/            # Komponen UI reusable
+│       ├── lib/stores/                # auth, toast
+│       └── lib/routes.js              # Tabel route + permission guard
+│
+└── docs/                     # Dokumentasi (Markdown + file ini)</code></pre>
+
+<h3>1.4 Alur Request API</h3>
+<div class="flow">
+  <span class="step">Request</span><span class="arrow">→</span>
+  <span class="step">auth:sanctum</span><span class="arrow">→</span>
+  <span class="step">permission:*</span><span class="arrow">→</span>
+  <span class="step">Controller</span><span class="arrow">→</span>
+  <span class="step">Service + Transaction</span><span class="arrow">→</span>
+  <span class="step">Model/MySQL</span><span class="arrow">→</span>
+  <span class="step">JSON Response</span>
+</div>
+<p>Semua response memakai envelope konsisten: <code>{success, message, data, meta}</code> untuk sukses dan <code>{success:false, message, errors}</code> untuk error.</p>
+
+<div class="note">
+  <strong>Catatan Arsitektur</strong>
+  Engine fuzzy (<code>FuzzyEngine/*</code>) <strong>tidak menyentuh database</strong> — ia menerima array konfigurasi dan mengembalikan hasil inferensi. Layer domain (<code>ScholarshipDss/*</code>) yang menangani Eloquent, snapshot konfigurasi, transaksi, dan audit trail. Pemisahan ini membuat engine mudah diuji unit dan konfigurasi historis tetap reproducible.
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="modul">
+<h2>2. Modul &amp; Alur Kerja</h2>
+
+<h3>2.1 Modul Lama (tetap berfungsi)</h3>
+<table>
+  <tr><th>Modul</th><th>Fungsi</th></tr>
+  <tr><td>Data Mahasiswa</td><td>CRUD mahasiswa, pencarian/filter/sort, ekspor XLSX</td></tr>
+  <tr><td>Perhitungan Skor</td><td>Skor fuzzy cepat untuk seluruh mahasiswa (peringkat instan), detail 12 aturan per mahasiswa</td></tr>
+  <tr><td>Dashboard</td><td>Statistik agregat, distribusi skor, top 5, aktivitas</td></tr>
+  <tr><td>Pengguna &amp; Role</td><td>RBAC: Admin, Operator, Verifikator, Komite, Mahasiswa</td></tr>
+</table>
+
+<h3>2.2 Modul DSS Baru — Seleksi Beasiswa</h3>
+<div class="flow">
+  <span class="step">1. Konfigurasi Skema</span><span class="arrow">→</span>
+  <span class="step">2. Kriteria + Fuzzy</span><span class="arrow">→</span>
+  <span class="step">3. Rules &amp; Versi</span><span class="arrow">→</span>
+  <span class="step">4. Pendaftaran</span><span class="arrow">→</span>
+  <span class="step">5. Verifikasi</span><span class="arrow">→</span>
+  <span class="step">6. Simulasi</span><span class="arrow">→</span>
+  <span class="step">7. Asesmen</span><span class="arrow">→</span>
+  <span class="step">8. Ranking &amp; Kuota</span><span class="arrow">→</span>
+  <span class="step">9. Komite</span><span class="arrow">→</span>
+  <span class="step">10. Finalisasi</span>
+</div>
+
+<table>
+  <tr><th>Fitur</th><th>Penjelasan</th></tr>
+  <tr><td><strong>Skema Beasiswa</strong></td><td>Multi-skema dengan periode pendaftaran (registration_start/end), kuota, dan workflow status: draft → configuration → ready_for_simulation → simulation → approved → open_registration → registration_closed → administrative_verification → assessment → ranking → committee_review → finalized → published</td></tr>
+  <tr><td><strong>Kriteria</strong></td><td>Variabel penilaian: bisa diisi mahasiswa saat mendaftar atau auto-ambil dari profil (IPK, penghasilan, fakultas, dll). Ada flag eligibility filter, fuzzy input, dan dokumen wajib.</td></tr>
+  <tr><td><strong>Fuzzy Tsukamoto</strong></td><td>Variabel linguistik dengan domain sendiri, 4 tipe membership function (<code>linear_up</code>, <code>linear_down</code>, <code>triangular</code>, <code>trapezoidal</code>), rule AND/OR dengan prioritas, defuzzifikasi tertimbang → skor tegas 0–100. Output wajib monoton agar inverse Tsukamoto terdefinisi unik.</td></tr>
+  <tr><td><strong>Versioning</strong></td><td>Setiap konfigurasi di-snapshot menjadi versi dengan checksum SHA-256; approve → lock sebelum dipakai asesmen</td></tr>
+  <tr><td><strong>Portal Mahasiswa</strong></td><td>Mahasiswa melihat skema yang dibuka, mendaftar, mengisi kriteria, mengunggah dokumen, submit, dan memantau status</td></tr>
+  <tr><td><strong>Beasiswa Saya</strong></td><td>Halaman hasil seleksi untuk semua role: mahasiswa hanya melihat skor, peringkat, status, dan keputusan miliknya; staf melihat seluruh pendaftar dengan filter mahasiswa/skema/status seleksi</td></tr>
+  <tr><td><strong>Baca Dulu</strong></td><td>Panduan dalam aplikasi: peran &amp; hak akses, alur 11 tahap, penjelasan Fuzzy Tsukamoto, peringkat &amp; kuota, tips, dan FAQ akordeon</td></tr>
+  <tr><td><strong>Verifikasi</strong></td><td>Staf memverifikasi aplikasi dan setiap dokumen (verified/rejected/under_review + catatan)</td></tr>
+  <tr><td><strong>Simulasi What-If</strong></td><td>Jalankan inferensi pada data nyata tanpa mengubah produksi; bandingkan beberapa skenario (kuota, parameter MF)</td></tr>
+  <tr><td><strong>Asesmen Resmi</strong></td><td>Pipeline lengkap: resolve input → fuzzifikasi → rule eval → inferensi → ranking → klasifikasi → alokasi kuota. Snapshot konfigurasi &amp; input disimpan untuk audit. Explainability per aplikasi tersedia.</td></tr>
+  <tr><td><strong>Komite</strong></td><td>Review, keputusan per aplikasi (dengan before/after rank &amp; score), dan finalisasi</td></tr>
+  <tr><td><strong>Audit Log</strong></td><td>Seluruh mutasi (konfigurasi, aplikasi, verifikasi, asesmen, keputusan) tercatat dengan before/after JSON, user, IP</td></tr>
+</table>
+
+<h3>2.3 Halaman Frontend</h3>
+<table>
+  <tr><th>Path</th><th>Halaman</th><th>Akses</th></tr>
+  <tr><td><code>/</code></td><td>Dashboard (staf: agregat; mahasiswa: ringkasan sendiri)</td><td>Semua role</td></tr>
+  <tr><td><code>/baca-dulu</code></td><td>Panduan pengguna &amp; penjelasan metode</td><td>Login</td></tr>
+  <tr><td><code>/mahasiswa</code></td><td>Data mahasiswa (CRUD, filter, ekspor)</td><td>mahasiswa-*</td></tr>
+  <tr><td><code>/skor</code></td><td>Peringkat skor cepat</td><td>beasiswa-list</td></tr>
+  <tr><td><code>/beasiswa</code></td><td>Daftar &amp; kelola skema</td><td>scheme-list</td></tr>
+  <tr><td><code>/beasiswa/:id</code></td><td>Detail skema — tab kriteria, variabel fuzzy (+chart MF), rules, kuota, aplikasi, simulasi, asesmen, komite</td><td>scheme-list</td></tr>
+  <tr><td><code>/beasiswa-saya</code></td><td>Portal mahasiswa — skema tersedia &amp; status aplikasi</td><td>Login mahasiswa</td></tr>
+  <tr><td><code>/beasiswa-saya/:id</code></td><td>Formulir pendaftaran (kriteria + upload dokumen)</td><td>Login mahasiswa</td></tr>
+  <tr><td><code>/pengguna</code>, <code>/role</code></td><td>Manajemen pengguna &amp; role</td><td>user-*/role-*</td></tr>
+  <tr><td><code>/ubah-password</code></td><td>Ubah kata sandi sendiri</td><td>Login</td></tr>
+  <tr><td><code>/reset-password-admin</code></td><td>Reset kata sandi pengguna lain (termasuk ke default <code>Password123</code>)</td><td>user-reset-password</td></tr>
+  <tr><td><code>/reset-analisis</code></td><td>Reset data analisis (mulai sesi seleksi baru)</td><td>analysis-reset</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="database">
+<h2>3. Struktur Database</h2>
+<p>Secara ringkas, 20+ tabel dalam 6 grup:</p>
+
+<table>
+  <tr><th>Grup</th><th>Tabel</th></tr>
+  <tr><td>RBAC &amp; User</td><td><code>users</code> (+<code>mahasiswa_id</code>), <code>mahasiswas</code>, <code>beasiswa_scores</code>, tabel Spatie permission</td></tr>
+  <tr><td>Konfigurasi Skema</td><td><code>scholarship_schemes</code>, <code>scholarship_scheme_versions</code>, <code>scholarship_criteria</code>, <code>scholarship_quotas</code></td></tr>
+  <tr><td>Konfigurasi Fuzzy</td><td><code>fuzzy_variables</code>, <code>fuzzy_membership_functions</code>, <code>fuzzy_rules</code>, <code>fuzzy_rule_conditions</code></td></tr>
+  <tr><td>Pendaftaran</td><td><code>scholarship_applications</code>, <code>scholarship_application_values</code>, <code>scholarship_documents</code>, <code>scholarship_document_verifications</code></td></tr>
+  <tr><td>Hasil Seleksi</td><td><code>fuzzy_simulations</code>, <code>fuzzy_simulation_results</code>, <code>scholarship_assessments</code>, <code>scholarship_assessment_results</code>, <code>scholarship_rankings</code>, <code>scholarship_quota_allocations</code></td></tr>
+  <tr><td>Komite &amp; Audit</td><td><code>committee_reviews</code>, <code>committee_decisions</code>, <code>audit_logs</code></td></tr>
+</table>
+
+<div class="tip">
+  <strong>Reproducibility</strong>
+  Asesmen dan simulasi menyimpan <code>configuration_snapshot</code> dan <code>input_snapshot</code> (JSON), sehingga hasil historis tidak berubah walaupun konfigurasi fuzzy kemudian diedit.
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="deploy-vps">
+<h2>4. Deploy ke VPS</h2>
+
+<h3>4.1 Kebutuhan VPS</h3>
+<ul>
+  <li>Ubuntu 22.04/24.04 LTS (disarankan)</li>
+  <li>PHP 8.4 + ekstensi: <code>pdo_mysql</code>, <code>mbstring</code>, <code>openssl</code>, <code>tokenizer</code>, <code>xml</code>, <code>ctype</code>, <code>json</code>, <code>bcmath</code>, <code>fileinfo</code>, <code>gd</code></li>
+  <li>Composer 2, Node.js 20+ (untuk build frontend), MySQL 8 / MariaDB 10.6+</li>
+  <li>Nginx atau Apache, SSL (Certbot/Let's Encrypt)</li>
+</ul>
+
+<h3>4.2 Langkah Deploy</h3>
+<pre><code># 1. Clone &amp; siapkan backend
+cd /var/www
+git clone &lt;repo&gt; tsukamoto &amp;&amp; cd tsukamoto/backend
+composer install --no-dev --optimize-autoloader
+cp .env.example .env
+php artisan key:generate</code></pre>
+
+<pre><code># 2. Konfigurasi .env (bagian penting)
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://api.domainanda.com
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_DATABASE=beasiswa
+DB_USERNAME=beasiswa_user
+DB_PASSWORD='password-kuat'
+
+# Opsional: mail, cache
+CACHE_STORE=database
+SESSION_DRIVER=database
+QUEUE_CONNECTION=database</code></pre>
+
+<pre><code># 3. Build frontend
+cd /var/www/tsukamoto/frontend
+npm ci
+npm run build        # hasil: frontend/dist/
+# Salin dist/ ke document root web, mis. /var/www/tsukamoto/frontend/dist</code></pre>
+
+<pre><code># 4. Migrasi + seed (PERTAMA KALI saja)
+cd /var/www/tsukamoto/backend
+php artisan migrate --force
+php artisan db:seed --force    # membuat role, user demo, data contoh, skema DSS</code></pre>
+
+<pre><code># 5. Optimasi produksi
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+chmod -R 775 storage bootstrap/cache</code></pre>
+
+<h3>4.3 Nginx — Backend API</h3>
+<pre><code># /etc/nginx/sites-available/api.domainanda.com
+server {
+    listen 443 ssl http2;
+    server_name api.domainanda.com;
+    root /var/www/tsukamoto/backend/public;
+    index index.php;
+
+    ssl_certificate     /etc/letsencrypt/live/api.domainanda.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.domainanda.com/privkey.pem;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+    location ~ /\.(?!well-known).* { deny all; }
+}</code></pre>
+
+<h3>4.4 Nginx — Frontend SPA</h3>
+<pre><code># /etc/nginx/sites-available/app.domainanda.com
+server {
+    listen 443 ssl http2;
+    server_name app.domainanda.com;
+    root /var/www/tsukamoto/frontend/dist;
+    index index.html;
+
+    ssl_certificate     /etc/letsencrypt/live/app.domainanda.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/app.domainanda.com/privkey.pem;
+
+    # SPA fallback — semua route kembali ke index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+    location ~ /\.(?!well-known).* { deny all; }
+}</code></pre>
+
+<div class="warning">
+  <strong>Penting — URL API Frontend</strong>
+  Frontend membaca base URL API dari konfigurasi build. Pastikan <code>frontend/.env</code> (atau <code>vite.config</code>) berisi <code>VITE_API_URL=https://api.domainanda.com/api/v1</code> <strong>sebelum</strong> <code>npm run build</code>. Periksa file <code>frontend/src/lib/api/client.js</code> untuk nama variabel yang tepat.
+</div>
+
+<h3>4.5 Cek Kesehatan Setelah Deploy</h3>
+<pre><code>curl https://api.domainanda.com/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@domainanda.com","password":"..."}'</code></pre>
+<p>Login harus mengembalikan <code>{"success":true,"data":{"token":"..."}}</code>.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="deploy-shared">
+<h2>5. Deploy ke Shared Hosting (cPanel)</h2>
+
+Shared hosting umumnya tidak punya SSH penuh atau Node.js, jadi frontend
+di-build di lokal lalu di-upload.
+
+<h3>5.1 Kebutuhan</h3>
+<ul>
+  <li>Paket hosting dengan <strong>PHP 8.4</strong>, MySQL, dan akses FTP/File Manager</li>
+  <li>Kemampuan upload file (FTP atau cPanel File Manager)</li>
+  <li>Minimal 1 database MySQL (buat via cPanel → MySQL Databases)</li>
+</ul>
+
+<h3>5.2 Langkah Deploy</h3>
+
+<pre><code># === DI KOMPUTER LOKAL ===
+# 1. Build frontend
+cd frontend
+npm ci
+npm run build          # hasil: frontend/dist/</code></pre>
+
+<pre><code># 2. Upload backend (selain folder node_modules/.git)
+#    via FTP ke: public_html/backend/  (atau di luar public_html)
+#    KEWAJIBAN: jangan letakkan backend di document root publik!
+#    Idealnya: /home/user/backend  dan public_html hanya untuk frontend.</code></pre>
+
+<pre><code># 3. Upload frontend/dist/* ke public_html/ (document root)
+#    sehingga index.html ada langsung di public_html/</code></pre>
+
+<pre><code># === DI SHARED HOSTING ===
+# 4. Arahkan document root backend ke folder public/
+#    cPanel → Domains → set document root subdomain:
+#    api.domainanda.com → /home/user/backend/public
+#    (atau gunakan .htaccess rewrite jika harus di public_html)</code></pre>
+
+<pre><code># 5. Setup backend via Terminal cPanel (jika ada) atau cron
+cd ~/backend
+php composer.phar install --no-dev --optimize-autoloader
+# atau upload vendor/ hasil composer install --no-dev dari lokal
+
+cp .env.example .env   # lalu edit via File Manager
+php artisan key:generate
+php artisan migrate --force
+php artisan db:seed --force
+php artisan config:cache</code></pre>
+
+<h3>5.3 Konfigurasi .env untuk Shared Hosting</h3>
+<pre><code>APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://api.domainanda.com
+
+DB_CONNECTION=mysql
+DB_HOST=localhost                 # biasanya localhost di shared hosting
+DB_PORT=3306
+DB_DATABASE=cpaneluser_beasiswa
+DB_USERNAME=cpaneluser_beasiswa
+DB_PASSWORD='password-database'</code></pre>
+
+<h3>5.4 Jika Tidak Ada Terminal (Pure File Manager)</h3>
+<ol>
+  <li>Jalankan <code>composer install --no-dev</code> di lokal, upload folder <code>vendor/</code> dan seluruh backend.</li>
+  <li>Buat file <code>.env</code> manual dengan nilai produksi.</li>
+  <li>Generate <code>APP_KEY</code> di lokal dengan <code>php artisan key:generate --show</code> lalu tempel ke <code>.env</code> server.</li>
+  <li>Jalankan migrasi lewat <code>phpMyAdmin</code>: export SQL dari lokal
+      (<code>php artisan schema:dump</code> atau export database hasil migrate+seed),
+      lalu import ke database produksi.</li>
+  <li>File upload dokumen disimpan di <code>storage/app/private</code> — pastikan
+      folder <code>storage/</code> dan <code>bootstrap/cache</code> writable (755/775).</li>
+</ol>
+
+<div class="warning">
+  <strong>Keterbatasan Shared Hosting</strong>
+  Shared hosting cocok untuk demo/pilot kecil. Untuk produksi dengan banyak
+  pengguna, antrian (queue), atau kebutuhan WebSocket, gunakan VPS — shared
+  hosting umumnya membatasi proses PHP, cron, dan resource.
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="kredensial">
+<h2>6. Kredensial Demo &amp; Panduan Testing</h2>
+<p>Seluruh akun berikut dibuat otomatis oleh seeder saat
+<code>php artisan migrate:fresh --seed</code>.
+<strong>Ganti seluruh password di production!</strong></p>
+
+<h3>6.1 Akun Demo (semua role tersedia)</h3>
+<div class="cred">
+  <div class="head">Role</div><div class="head">Email</div><div class="head">Password &amp; Keterangan</div>
+
+  <div class="role">Admin</div>
+  <div><code>admin@tsukamoto.test</code></div>
+  <div><code>Admin#12345</code> — akses penuh: skema, fuzzy, user/role, approve &amp; lock versi, assessment, audit</div>
+
+  <div class="role">Operator</div>
+  <div><code>operator@tsukamoto.test</code></div>
+  <div><code>Operator#12345</code> — CRUD mahasiswa, verifikasi aplikasi/dokumen, skema (lihat), ekspor</div>
+
+  <div class="role">Verifikator</div>
+  <div><code>verifikator@tsukamoto.test</code></div>
+  <div><code>Verifikator#12345</code> — verifikasi berkas administrasi &amp; dokumen</div>
+
+  <div class="role">Komite</div>
+  <div><code>komite@tsukamoto.test</code></div>
+  <div><code>Komite#12345</code> — review assessment, keputusan per kandidat, finalisasi</div>
+
+  <div class="role">Mahasiswa 1</div>
+  <div><code>mahasiswa@tsukamoto.test</code></div>
+  <div><code>Mahasiswa#12345</code> — <strong>Ahmad Fauzi</strong> (NIM 2210421001): profil juara — IPK 3,85, penghasilan 2,5 juta. Aplikasinya sudah <em>approved</em>.</div>
+
+  <div class="role">Mahasiswa 2</div>
+  <div><code>budi@tsukamoto.test</code></div>
+  <div><code>Mahasiswa#12345</code> — <strong>Budi Santoso</strong> (NIM 2210421002): profil menengah — IPK 3,20, penghasilan 4,5 juta. Aplikasinya sudah <em>approved</em>.</div>
+
+  <div class="role">Mahasiswa 3</div>
+  <div><code>eka@tsukamoto.test</code></div>
+  <div><code>Mahasiswa#12345</code> — <strong>Eka Putri</strong> (NIM 2210421005): IPK 2,40 — untuk menguji alur <em>ineligible</em>/skor rendah. Belum daftar (bisa daftar baru via portal).</div>
+
+  <div class="role">Mahasiswa 4</div>
+  <div><code>kartika@tsukamoto.test</code></div>
+  <div><code>Mahasiswa#12345</code> — <strong>Kartika Dewi</strong> (NIM 2210321001): skor tertinggi (95,00), peringkat 1.</div>
+
+  <div class="role">Mahasiswa 5</div>
+  <div><code>hendra@tsukamoto.test</code></div>
+  <div><code>Mahasiswa#12345</code> — <strong>Hendra Wijaya</strong> (NIM 2210111003): penerima kuota Fakultas Kedokteran.</div>
+</div>
+<p>Kata sandi default hasil reset Admin adalah <code>Password123</code>; akun tersebut wajib mengganti kata sandi sebelum membuka endpoint selain <code>/auth/me</code>, <code>/auth/logout</code>, dan <code>/auth/change-password</code>.</p>
+
+<h3>6.2 Data Demo yang Tersedia Setelah Seeding</h3>
+<table>
+  <tr><th>Data</th><th>Jumlah / Isi</th><th>Keterangan Testing</th></tr>
+  <tr><td>Mahasiswa</td><td>20</td><td>Tersebar di 4 fakultas (Teknik 5, Ekonomi 5, Ilmu Sosial 5, Kedokteran 5) dengan variasi IPK 2,20–3,90 dan penghasilan 1–10,5 juta</td></tr>
+  <tr><td>Skema beasiswa</td><td>1 (<code>PRESTASI</code>)</td><td>Status <code>open_registration</code> — mahasiswa dapat langsung mendaftar</td></tr>
+  <tr><td>Versi konfigurasi</td><td>1 (v1.0)</td><td>Status <strong>locked</strong> — assessment resmi dapat langsung dijalankan</td></tr>
+  <tr><td>Konfigurasi fuzzy</td><td>3 variabel, 9 membership function, 9 rule</td><td>Input: IPK &amp; penghasilan (juta); output: prioritas 0–100 (monoton)</td></tr>
+  <tr><td>Kuota</td><td>Total 5 + cadangan 1</td><td>Fakultas Teknik 2, Ekonomi 1, Ilmu Sosial 1, Kedokteran 1 — alokasi menghasilkan tepat 5 penerima</td></tr>
+  <tr><td>Aplikasi</td><td>11</td><td>8 <code>approved</code> (siap assessment), 2 <code>submitted</code> (menunggu verifikasi Verifikator), 1 <code>draft</code> (Gita — bisa diedit lanjut)</td></tr>
+  <tr><td>Dokumen</td><td>11 PDF transkrip</td><td>File nyata di <code>storage/app/private/scholarship-documents/</code> — unduh/preview berfungsi</td></tr>
+  <tr><td>Skor legacy</td><td>20</td><td>Skor fuzzy cepat seluruh mahasiswa (halaman <code>/skor</code>)</td></tr>
+  <tr><td>Audit log</td><td>8</td><td>Jejak setup versi &amp; transisi status skema</td></tr>
+</table>
+
+<h3>6.3 Quick Start — Skenario Testing Lengkap</h3>
+<ol>
+  <li><strong>Login Admin</strong> (<code>admin@tsukamoto.test</code>) → buka <code>/beasiswa</code> → detail skema <code>PRESTASI</code>. Semua tab terisi: kriteria, variabel &amp; MF (klik <em>Grafik</em> untuk visualisasi), 9 rule, kuota, versi (1.0 — locked), validasi konfigurasi.</li>
+  <li><strong>Verifikasi</strong> — login <code>verifikator@tsukamoto.test</code> → tab <em>Pendaftaran</em> skema → terdapat 2 aplikasi <code>submitted</code> (Dwi Ramadhan, Nadia Rahmawati) → verifikasi salah satu dokumennya lalu approve aplikasinya.</li>
+  <li><strong>Simulasi what-if</strong> (Admin/Komite) → tab <em>Simulasi</em> → jalankan dengan kuota mis. 5 → bandingkan hasil ranking tanpa mengubah assessment resmi.</li>
+  <li><strong>Assessment resmi</strong> (Admin) → tab <em>Assessment &amp; Ranking</em> → jalankan (memakai versi 1.0 locked) → 8+ kandidat mendapat skor 0–100, ranking, klasifikasi recommended/reserve, alokasi kuota per fakultas. Dengan data demo, hasilnya tepat <strong>5 penerima</strong> (Kartika, Citra, Siti, Hendra, Ahmad), 1 cadangan (Putri), dan 2 tidak lolos. Klik <em>Detail</em> per kandidat untuk explainability (α, z, α×z, numerator/denominator).</li>
+  <li><strong>Komite</strong> — login <code>komite@tsukamoto.test</code> → tab <em>Komite</em> → submit review, ubah keputusan satu kandidat (wajib alasan), lalu <strong>Finalisasi</strong> (gagal bila masih ada kandidat ranked tanpa keputusan — by design).</li>
+  <li><strong>Portal mahasiswa</strong> — login <code>eka@tsukamoto.test</code> → <code>/beasiswa-saya</code> → daftar skema PRESTASI → isi transkrip → upload PDF → submit. Lanjut verifikasi di langkah 2 bila perlu.</li>
+  <li><strong>Skor legacy</strong> — login operator → <code>/skor</code> → 20 mahasiswa terurut; klik <em>Recalculate</em>; ekspor XLSX.</li>
+</ol>
+
+<h3>6.4 Reset Ulang Data Demo</h3>
+<pre><code>cd backend
+php artisan migrate:fresh --seed   # hapus SEMUA data, buat ulang data demo</code></pre>
+<div class="warning"><strong>Peringatan</strong> — <code>migrate:fresh --seed</code> menghapus seluruh data (termasuk hasil assessment &amp; audit historis). Jangan dijalankan di production.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="perintah">
+<h2>7. Perintah Berguna</h2>
+
+<h3>Backend</h3>
+<pre><code>cd backend
+
+composer install                 # install dependency
+php artisan migrate:fresh --seed # reset DB + data demo (HATI-HATI: hapus semua data)
+php artisan migrate              # jalankan migrasi baru
+php artisan db:seed              # isi data demo (idempotent)
+php artisan serve                # dev server http://127.0.0.1:8000
+php artisan test                 # 170 test, 3848 assertion (termasuk audit DSS)
+./vendor/bin/pint                # rapikan gaya kode
+./vendor/bin/pint --test         # cek gaya kode tanpa ubah</code></pre>
+
+<h3>Frontend</h3>
+<pre><code>cd frontend
+npm install        # install dependency
+npm run dev        # dev server (proxy ke backend)
+npm run build      # build produksi → dist/
+npm run preview    # pratinjau hasil build</code></pre>
+
+<h3>API Singkat (setelah login)</h3>
+<pre><code>curl -X POST http://127.0.0.1:8000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@tsukamoto.test","password":"Admin#12345"}'
+
+# Simpan token, lalu:
+curl http://127.0.0.1:8000/api/v1/schemes \
+  -H "Authorization: Bearer &lt;token&gt;" -H "Accept: application/json"</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="troubleshoot">
+<h2>8. Troubleshooting</h2>
+
+<table>
+  <tr><th>Masalah</th><th>Penyebab Umum</th><th>Solusi</th></tr>
+  <tr><td>Login 422 "Email atau password salah"</td><td>DB belum di-seed / password beda</td><td>Jalankan <code>php artisan db:seed</code>, cek kredensial di §6</td></tr>
+  <tr><td>403 Forbidden di endpoint DSS</td><td>Role tidak punya permission</td><td>Login sebagai Admin, atau assign permission via menu Role</td></tr>
+  <tr><td>404 pada route frontend (refresh halaman)</td><td>Server tidak fallback ke index.html</td><td>Pastikan <code>try_files ... /index.html</code> di nginx / <code>.htaccess</code> di Apache</td></tr>
+  <tr><td>CORS error di browser</td><td><code>APP_URL</code> / origin tidak cocok</td><td>Pastikan <code>config/cors.php</code> mengizinkan origin frontend; rebuild frontend dengan <code>VITE_API_URL</code> benar</td></tr>
+  <tr><td>Upload dokumen gagal</td><td><code>storage/</code> tidak writable</td><td><code>chmod -R 775 storage bootstrap/cache</code></td></tr>
+  <tr><td>Error "Identifier name too long" saat migrate di MySQL</td><td>Sudah diperbaiki — nama index eksplisit</td><td>Pull migrasi terbaru; jika DB lama, <code>migrate:fresh</code></td></tr>
+  <tr><td>Frontend build gagal</td><td>Node versi lama / dependency</td><td>Gunakan Node 20+, hapus <code>node_modules</code> + <code>package-lock.json</code>, <code>npm ci</code></td></tr>
+  <tr><td>Token 401 terus</td><td><code>APP_KEY</code> berubah / token kedaluwarsa (24 jam)</td><td>Login ulang; jangan ganti <code>APP_KEY</code> di production</td></tr>
+</table>
+
+<div class="note">
+  <strong>Dokumentasi Lengkap</strong>
+  Detail teknis setiap endpoint ada di <code>docs/api-documentation.md</code>;
+  desain database di <code>docs/database-design.md</code>; panduan development di
+  <code>docs/development-guide.md</code>; hasil audit menyeluruh (verifikasi
+  matematis fuzzy, bug report, security, regression matrix) ada di
+  <code>docs/audit/</code> — status akhir <strong>PASS WITH MINOR ISSUES</strong>.
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="donasi">
+<h2>9. Dukungan &amp; Donasi</h2>
+
+<p>Aplikasi ini <strong>gratis untuk digunakan (Free to Use)</strong> dan dapat
+dimanfaatkan untuk kebutuhan operasional maupun pembelajaran.</p>
+
+<p>Jika aplikasi ini memberikan manfaat bagi Anda, dukungan melalui donasi sukarela
+akan sangat berarti untuk membantu pengembangan, pemeliharaan, serta penyempurnaan
+fitur aplikasi di masa mendatang.</p>
+
+<p>Donasi sepenuhnya bersifat sukarela dan tidak diwajibkan untuk menggunakan
+aplikasi ini.</p>
+
+<p><strong>Dukung pengembangan proyek ini melalui Saweria:</strong></p>
+<p>☕ <strong>Saweria:</strong> <a href="https://saweria.co/masykuro075" style="color:var(--teal-dark);font-weight:700;">https://saweria.co/masykuro075</a></p>
+
+<p>Terima kasih atas dukungan dan apresiasi Anda. Setiap kontribusi sangat berarti
+bagi keberlangsungan pengembangan proyek ini.</p>
+</section>
+
+<footer>
+  e-Beasiswa Tsukamoto — Sistem Pendukung Keputusan Beasiswa (Fuzzy Tsukamoto)<br>
+  Laravel 13 · Svelte 5 · MySQL 8 · Sanctum · Spatie Permission
+</footer>
+
+</main>
+</div>
+
+<script>
+  // Highlight nav link sesuai section yang sedang terlihat
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('main section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach((l) => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach((s) => observer.observe(s));
+</script>
+</body>
+</html>
