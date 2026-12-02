@@ -1,7 +1,6 @@
 # e-Beasiswa Tsukamoto
 
-Sistem pendukung keputusan beasiswa berbasis **Fuzzy Tsukamoto** — rebuild modern
-dari aplikasi arsip beasiswa lama (Laravel + AdminLTE) menjadi REST API Laravel 13
+Sistem pendukung keputusan beasiswa berbasis **Fuzzy Tsukamoto** dengan Laravel 13
 dan SPA Svelte 5.
 
 Mahasiswa dinilai dari **IPK** dan **penghasilan orang tua** memakai 12 aturan
@@ -9,13 +8,13 @@ fuzzy; skor 0–100 digunakan untuk memeringkat kandidat penerima beasiswa.
 
 ## Stack
 
-| Lapisan | Teknologi |
-|---|---|
-| Backend | Laravel 13, PHP 8.4, MySQL 8 |
-| API | REST `/api/v1`, Sanctum token, Spatie Permission |
-| Frontend | Svelte 5 (runes), Vite 8, Tailwind CSS 4 |
-| UI | SweetAlert2, toast, Lucide, Plus Jakarta Sans |
-| Export | OpenSpout (XLSX streaming) |
+| Lapisan  | Teknologi                                        |
+| -------- | ------------------------------------------------ |
+| Backend  | Laravel 13, PHP 8.4, MySQL 8                     |
+| API      | REST `/api/v1`, Sanctum token, Spatie Permission |
+| Frontend | Svelte 5 (runes), Vite 8, Tailwind CSS 4         |
+| UI       | SweetAlert2, toast, Lucide, Plus Jakarta Sans    |
+| Export   | OpenSpout (XLSX streaming)                       |
 
 ## Struktur
 
@@ -77,17 +76,17 @@ Buka `http://localhost:5173`.
 
 Akun demo:
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@tsukamoto.test` | `Admin#12345` |
-| Operator | `operator@tsukamoto.test` | `Operator#12345` |
-| Verifikator | `verifikator@tsukamoto.test` | `Verifikator#12345` |
-| Komite | `komite@tsukamoto.test` | `Komite#12345` |
-| Mahasiswa (profil juara) | `mahasiswa@tsukamoto.test` | `Mahasiswa#12345` |
-| Mahasiswa (menengah) | `budi@tsukamoto.test` | `Mahasiswa#12345` |
-| Mahasiswa (IPK rendah) | `eka@tsukamoto.test` | `Mahasiswa#12345` |
-| Mahasiswa (skor tertinggi) | `kartika@tsukamoto.test` | `Mahasiswa#12345` |
-| Mahasiswa (penerima) | `hendra@tsukamoto.test` | `Mahasiswa#12345` |
+| Role                       | Email                        | Password            |
+| -------------------------- | ---------------------------- | ------------------- |
+| Admin                      | `admin@tsukamoto.test`       | `Admin#12345`       |
+| Operator                   | `operator@tsukamoto.test`    | `Operator#12345`    |
+| Verifikator                | `verifikator@tsukamoto.test` | `Verifikator#12345` |
+| Komite                     | `komite@tsukamoto.test`      | `Komite#12345`      |
+| Mahasiswa (profil juara)   | `mahasiswa@tsukamoto.test`   | `Mahasiswa#12345`   |
+| Mahasiswa (menengah)       | `budi@tsukamoto.test`        | `Mahasiswa#12345`   |
+| Mahasiswa (IPK rendah)     | `eka@tsukamoto.test`         | `Mahasiswa#12345`   |
+| Mahasiswa (skor tertinggi) | `kartika@tsukamoto.test`     | `Mahasiswa#12345`   |
+| Mahasiswa (penerima)       | `hendra@tsukamoto.test`      | `Mahasiswa#12345`   |
 
 Kata sandi default hasil reset Admin adalah `Password123`. Akun yang direset
 wajib mengganti kata sandi sebelum dapat membuka menu lain; aturan ini juga
@@ -114,19 +113,19 @@ Hasil lengkap: [docs/testing-report.md](docs/testing-report.md).
 
 ## Dokumentasi
 
-| Dokumen | Isi |
-|---|---|
-| [system-analysis.md](docs/system-analysis.md) | Analisis sistem lama dan cacat yang diperbaiki |
-| [database-design.md](docs/database-design.md) | Skema tabel, relasi, seeder |
-| [business-workflow.md](docs/business-workflow.md) | Alur bisnis 11 tahap, peran, reset kata sandi, Beasiswa Saya |
-| [role-permission-matrix.md](docs/role-permission-matrix.md) | Matriks role/permission & penegakan akses di backend |
-| [demo-data.md](docs/demo-data.md) | Akun demo, seeder idempotent, hasil asesmen 5 penerima |
-| [feature-mapping.md](docs/feature-mapping.md) | Pemetaan fitur lama → baru |
-| [architecture.md](docs/architecture.md) | Arsitektur, konvensi API, routing, keamanan |
-| [api-documentation.md](docs/api-documentation.md) | Endpoint, parameter, contoh request/response |
-| [installation-guide.md](docs/installation-guide.md) | Prasyarat, instalasi lokal & produksi |
-| [development-guide.md](docs/development-guide.md) | Konvensi kode, menambah fitur/permission |
-| [testing-report.md](docs/testing-report.md) | Hasil uji backend, browser per role, build |
+| Dokumen                                                     | Isi                                                          |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| [system-analysis.md](docs/system-analysis.md)               | Analisis sistem lama dan cacat yang diperbaiki               |
+| [database-design.md](docs/database-design.md)               | Skema tabel, relasi, seeder                                  |
+| [business-workflow.md](docs/business-workflow.md)           | Alur bisnis 11 tahap, peran, reset kata sandi, Beasiswa Saya |
+| [role-permission-matrix.md](docs/role-permission-matrix.md) | Matriks role/permission & penegakan akses di backend         |
+| [demo-data.md](docs/demo-data.md)                           | Akun demo, seeder idempotent, hasil asesmen 5 penerima       |
+| [feature-mapping.md](docs/feature-mapping.md)               | Pemetaan fitur lama → baru                                   |
+| [architecture.md](docs/architecture.md)                     | Arsitektur, konvensi API, routing, keamanan                  |
+| [api-documentation.md](docs/api-documentation.md)           | Endpoint, parameter, contoh request/response                 |
+| [installation-guide.md](docs/installation-guide.md)         | Prasyarat, instalasi lokal & produksi                        |
+| [development-guide.md](docs/development-guide.md)           | Konvensi kode, menambah fitur/permission                     |
+| [testing-report.md](docs/testing-report.md)                 | Hasil uji backend, browser per role, build                   |
 
 ## Dukungan & Donasi
 
@@ -150,3 +149,7 @@ bagi keberlangsungan pengembangan proyek ini.
 ## Lisensi
 
 Proyek internal. Data mahasiswa pada seeder adalah data fiktif untuk demonstrasi.
+
+## Saran dan Masukan
+
+Kami sangat terbuka terhadap saran, masukan, maupun laporan kendala untuk pengembangan dan penyempurnaan aplikasi ini. Silakan kirimkan pesan Anda melalui email ke eko.alfatindo@gmail.com.
